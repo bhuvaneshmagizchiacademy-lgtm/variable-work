@@ -1,0 +1,32 @@
+package sample;
+import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
+
+public class Mech {
+
+    public static Car diService()
+            throws ClassNotFoundException, InstantiationException, IllegalAccessException, IllegalArgumentException,
+            InvocationTargetException, NoSuchMethodException, SecurityException, NoSuchFieldException {
+
+        // car object
+        Car car = Car.class.getDeclaredConstructor().newInstance();
+
+        // engine varible
+        Field variable = Car.class.getDeclaredField("engine");
+
+        // Annotation check
+        if (variable.isAnnotationPresent(MyAnnotaion.class)) {
+
+            // engine object
+            Engine eng = Engine.class.getDeclaredConstructor().newInstance();
+            // private access
+            variable.setAccessible(true);
+            // inject object
+            variable.set(car, eng);
+
+        }
+
+        return car;
+    }
+
+}
