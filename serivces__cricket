@@ -1,0 +1,59 @@
+package com.example.crickettsss.cricketserivces;
+
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.crickettsss.cricket_aus.cricket;
+import com.example.crickettsss.cricket_repo.CricketRepo;
+
+@Service
+public class serivces {
+
+
+    @Autowired
+    CricketRepo repo;
+
+    // INSERT
+    public String insertCricket(cricket c) {
+
+        repo.save(c);
+
+        return "Cricket Saved Successfully";
+    }
+
+    // VIEW
+    public List<cricket> viewCricket() {
+
+        return repo.findAll();
+    }
+
+    // UPDATE
+    public String updateCricket(cricket c) {
+
+        if (repo.existsById(c.getCricketId())) {
+
+            repo.save(c);
+
+            return "Cricket Updated Successfully";
+        }
+
+        return "Cricket Not Found";
+    }
+
+    // DELETE
+    public String deleteCricket(int id) {
+
+        if (repo.existsById(id)) {
+
+            repo.deleteById(id);
+
+            return "Cricket Deleted Successfully";
+        }
+
+        return "Cricket Not Found";
+    }
+}
+
