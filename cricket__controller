@@ -1,0 +1,47 @@
+
+package com.example.crickettsss.cricket_controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import com.example.crickettsss.cricket_aus.cricket;
+import com.example.crickettsss.cricketserivces.serivces;
+
+@RestController
+@RequestMapping("/cricket")
+public class CricketController {
+
+    @Autowired
+    serivces cricketService;
+
+   
+    @PostMapping("/insert")
+    public String insertCricket(@RequestBody cricket c) {
+
+        return cricketService.insertCricket(c);
+    }
+
+    
+    @GetMapping("/view")
+    public List<cricket> viewCricket() {
+
+        return cricketService.viewCricket();
+        
+    }
+
+   
+    @PutMapping("/update")
+    public String updateCricket(@RequestBody cricket c) {
+
+        return cricketService.updateCricket(c);
+    }
+
+   
+    @DeleteMapping("/delete/{id}")
+    public String deleteCricket(@PathVariable int id) {
+
+        return cricketService.deleteCricket(id);
+    }
+}
